@@ -43,6 +43,15 @@ export async function getStaticPaths() {
         const diff = extractNum(a.slug) - extractNum(b.slug);
         return diff !== 0 ? diff : a.slug.localeCompare(b.slug);
       });
+    } else if (category.id === 'crush') {
+      const extractNum = (slug: string) => {
+        const m = slug.match(/^crush-d(\d+)-/);
+        return m ? parseInt(m[1], 10) : Number.MAX_SAFE_INTEGER;
+      };
+      categoryPosts.sort((a, b) => {
+        const diff = extractNum(a.slug) - extractNum(b.slug);
+        return diff !== 0 ? diff : a.slug.localeCompare(b.slug);
+      });
     }
 
     // Include the Steam ID tool card if category is 'projects' or 'game'

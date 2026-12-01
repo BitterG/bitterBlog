@@ -87,6 +87,15 @@ const categoryGroups = MAJOR_CATEGORIES.map((cat) => {
       const diff = extractNum(a.slug) - extractNum(b.slug);
       return diff !== 0 ? diff : a.slug.localeCompare(b.slug);
     });
+  } else if (cat.id === 'crush') {
+    const extractNum = (slug: string) => {
+      const m = slug.match(/^crush-d(\d+)-/);
+      return m ? parseInt(m[1], 10) : Number.MAX_SAFE_INTEGER;
+    };
+    matchedPosts.sort((a, b) => {
+      const diff = extractNum(a.slug) - extractNum(b.slug);
+      return diff !== 0 ? diff : a.slug.localeCompare(b.slug);
+    });
   }
   const crossPostsCount = matchedPosts.filter((p) => p.majorCatIds.length > 1).length;
   return {

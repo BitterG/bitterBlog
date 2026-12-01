@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 760" width="1100" height="760">
+  <defs>
+    <style>
+      text { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif; }
+      .mono { font-family: "Consolas", "JetBrains Mono", "Cascadia Code", monospace; }
+    </style>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#d97706"/>
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <!-- 背景 -->
+  <rect x="0" y="0" width="1100" height="760" fill="#f8fafc"/>
+
+  <!-- 顶部标题 -->
+  <text x="36" y="40" font-size="22" font-weight="700" fill="#0f172a">Crush 核心架构白话图（Day 2 第 1、2 步全景）</text>
+  <text x="36" y="64" font-size="13" fill="#475569">先把 TUI 界面、Server 放一边，只看两条主线：① 开机谁组装了谁（静态依赖） ② crush run "一句话" 怎么跑起来（动态流程）</text>
+
+  <!-- ==================== 上半部分：图一 开机组装图 ==================== -->
+  <rect x="24" y="82" width="1052" height="360" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="40" y="96" width="10" height="22" rx="3" fill="#2563eb"/>
+  <text x="58" y="113" font-size="16" font-weight="700" fill="#1e293b">图一：开机组装图（谁创建了谁 / 依赖注入）</text>
+  <text x="410" y="113" font-size="12" fill="#64748b">一句话记住：小弟不直接找老大，而是大管家（app.New）招齐所有部门，打包塞给总指挥（Coordinator）</text>
+
+  <!-- 第1列：main.go -->
+  <rect x="44" y="142" width="150" height="92" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="119" y="168" text-anchor="middle" font-size="14" font-weight="700" fill="#1d4ed8">① 大门入口</text>
+  <text x="119" y="190" text-anchor="middle" font-size="12" class="mono" fill="#1e40af">main.go</text>
+  <text x="119" y="210" text-anchor="middle" font-size="11.5" fill="#475569">就干一件事：</text>
+  <text x="119" y="226" text-anchor="middle" font-size="11.5" class="mono" fill="#334155">cmd.Execute()</text>
+
+  <!-- 箭头 main -> cmd -->
+  <line x1="194" y1="188" x2="228" y2="188" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow-blue)"/>
+
+  <!-- 第1.5列：cmd -->
+  <rect x="234" y="136" width="215" height="106" rx="10" fill="#eef2ff" stroke="#6366f1" stroke-width="1.5"/>
+  <text x="341" y="161" text-anchor="middle" font-size="14" font-weight="700" fill="#4338ca">② 前台接待与筹备</text>
+  <text x="341" y="182" text-anchor="middle" font-size="11.5" class="mono" fill="#3730a3">cmd/root.go + cmd/run.go</text>
+  <text x="341" y="203" text-anchor="middle" font-size="11.5" fill="#475569">识别到 run 子命令后：</text>
+  <text x="341" y="221" text-anchor="middle" font-size="11.5" fill="#334155">读配置 + 连好 SQLite 数据库</text>
+  <text x="341" y="236" text-anchor="middle" font-size="11" class="mono" fill="#6366f1">setupLocalWorkspace()</text>
+
+  <!-- 箭头 cmd -> app -->
+  <line x1="449" y1="188" x2="486" y2="188" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow-blue)"/>
+
+  <!-- 第2列：app.New 大管家 -->
+  <rect x="492" y="132" width="248" height="114" rx="10" fill="#ecfeff" stroke="#0891b2" stroke-width="2"/>
+  <text x="616" y="157" text-anchor="middle" font-size="15" font-weight="700" fill="#0e7490">③ 大管家（组装中心）</text>
+  <text x="616" y="178" text-anchor="middle" font-size="12" class="mono" fill="#155e75">internal/app/app.go : New()</text>
+  <text x="616" y="199" text-anchor="middle" font-size="11.5" fill="#334155">1. 把 *sql.DB 包成 db.New(conn)</text>
+  <text x="616" y="216" text-anchor="middle" font-size="11.5" fill="#334155">2. 招齐下面 6 个职能部门</text>
+  <text x="616" y="233" text-anchor="middle" font-size="11.5" fill="#334155">3. 把所有部门挂在 App 结构体上</text>
+
+  <!-- 箭头 app -> coordinator -->
+  <line x1="740" y1="188" x2="778" y2="188" stroke="#7c3aed" stroke-width="2" marker-end="url(#arrow-purple)"/>
+  <text x="759" y="176" text-anchor="middle" font-size="10.5" fill="#6d28d9">打包注入</text>
+
+  <!-- 第3列：Coordinator 总指挥 -->
+  <rect x="784" y="132" width="272" height="114" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="920" y="157" text-anchor="middle" font-size="15" font-weight="700" fill="#6d28d9">④ AI 项目总指挥</text>
+  <text x="920" y="178" text-anchor="middle" font-size="11.5" class="mono" fill="#5b21b6">agent/coordinator.go</text>
+  <text x="920" y="199" text-anchor="middle" font-size="11.5" fill="#334155">initCoderAgent() 把 6 个部门打包进</text>
+  <text x="920" y="216" text-anchor="middle" font-size="11.5" class="mono" fill="#4c1d95">CoordinatorOptions</text>
+  <text x="920" y="234" text-anchor="middle" font-size="11" fill="#64748b">（以后总指挥派活全靠这包依赖）</text>
+
+  <!-- 下发线条：从 App 向下指到 6 个职能部门 -->
+  <line x1="616" y1="246" x2="616" y2="268" stroke="#0d9488" stroke-width="1.8"/>
+  <line x1="126" y1="268" x2="974" y2="268" stroke="#0d9488" stroke-width="1.8"/>
+  <line x1="126" y1="268" x2="126" y2="282" stroke="#0d9488" stroke-width="1.8" marker-end="url(#arrow-teal)"/>
+  <line x1="295" y1="268" x2="295" y2="282" stroke="#0d9488" stroke-width="1.8" marker-end="url(#arrow-teal)"/>
+  <line x1="464" y1="268" x2="464" y2="282" stroke="#0d9488" stroke-width="1.8" marker-end="url(#arrow-teal)"/>
+  <line x1="633" y1="268" x2="633" y2="282" stroke="#0d9488" stroke-width="1.8" marker-end="url(#arrow-teal)"/>
+  <line x1="802" y1="268" x2="802" y2="282" stroke="#0d9488" stroke-width="1.8" marker-end="url(#arrow-teal)"/>
+  <line x1="974" y1="268" x2="974" y2="282" stroke="#0d9488" stroke-width="1.8" marker-end="url(#arrow-teal)"/>
+
+  <!-- 6 个职能部门卡片 (y=286..364) -->
+  <!-- 1. Sessions -->
+  <rect x="48" y="286" width="156" height="78" rx="8" fill="#f0fdfa" stroke="#14b8a6" stroke-width="1.4"/>
+  <text x="126" y="308" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e">对话档案部</text>
+  <text x="126" y="326" text-anchor="middle" font-size="11" class="mono" fill="#115e59">Sessions</text>
+  <text x="126" y="344" text-anchor="middle" font-size="11" fill="#475569">管会话增删改查</text>
+  <text x="126" y="358" text-anchor="middle" font-size="10" fill="#0d9488">依赖 db.Queries</text>
+
+  <!-- 2. Messages -->
+  <rect x="217" y="286" width="156" height="78" rx="8" fill="#f0fdfa" stroke="#14b8a6" stroke-width="1.4"/>
+  <text x="295" y="308" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e">聊天记录部</text>
+  <text x="295" y="326" text-anchor="middle" font-size="11" class="mono" fill="#115e59">Messages</text>
+  <text x="295" y="344" text-anchor="middle" font-size="11" fill="#475569">存消息 + 推流式更新</text>
+  <text x="295" y="358" text-anchor="middle" font-size="10" fill="#0d9488">依赖 db.Queries</text>
+
+  <!-- 3. FileTracker & History -->
+  <rect x="386" y="286" width="156" height="78" rx="8" fill="#f0fdfa" stroke="#14b8a6" stroke-width="1.4"/>
+  <text x="464" y="308" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e">文件防误改部</text>
+  <text x="464" y="326" text-anchor="middle" font-size="11" class="mono" fill="#115e59">FileTracker/History</text>
+  <text x="464" y="344" text-anchor="middle" font-size="11" fill="#475569">记谁读过、改前留底</text>
+  <text x="464" y="358" text-anchor="middle" font-size="10" fill="#0d9488">依赖 db.Queries</text>
+
+  <!-- 4. Permissions -->
+  <rect x="555" y="286" width="156" height="78" rx="8" fill="#fff7ed" stroke="#f97316" stroke-width="1.4"/>
+  <text x="633" y="308" text-anchor="middle" font-size="13" font-weight="700" fill="#c2410c">保安审批部</text>
+  <text x="633" y="326" text-anchor="middle" font-size="11" class="mono" fill="#9a3412">Permissions</text>
+  <text x="633" y="344" text-anchor="middle" font-size="11" fill="#475569">改文件/跑命令前拦一下</text>
+  <text x="633" y="358" text-anchor="middle" font-size="10" fill="#ea580c">用 channel 挂起等批准</text>
+
+  <!-- 5. LSPManager -->
+  <rect x="724" y="286" width="156" height="78" rx="8" fill="#fffbeb" stroke="#eab308" stroke-width="1.4"/>
+  <text x="802" y="308" text-anchor="middle" font-size="13" font-weight="700" fill="#a16207">代码体检部</text>
+  <text x="802" y="326" text-anchor="middle" font-size="11" class="mono" fill="#854d0e">LSPManager</text>
+  <text x="802" y="344" text-anchor="middle" font-size="11" fill="#475569">管 gopls 等语言服务</text>
+  <text x="802" y="358" text-anchor="middle" font-size="10" fill="#ca8a04">改完代码立刻报编译错</text>
+
+  <!-- 6. Skills -->
+  <rect x="893" y="286" width="162" height="78" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.4"/>
+  <text x="974" y="308" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">技能书库</text>
+  <text x="974" y="326" text-anchor="middle" font-size="11" class="mono" fill="#475569">Skills</text>
+  <text x="974" y="344" text-anchor="middle" font-size="11" fill="#475569">读 SKILL.md 扩展技能</text>
+  <text x="974" y="358" text-anchor="middle" font-size="10" fill="#64748b">开机前扫好传给 App</text>
+
+  <!-- 底层 SQLite 条（横跨前 3 个依赖数据库的部门） -->
+  <line x1="126" y1="364" x2="126" y2="386" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arrow-slate)"/>
+  <line x1="295" y1="364" x2="295" y2="386" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arrow-slate)"/>
+  <line x1="464" y1="364" x2="464" y2="386" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arrow-slate)"/>
+  <rect x="48" y="390" width="494" height="36" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.4"/>
+  <text x="295" y="413" text-anchor="middle" font-size="12.5" font-weight="700" fill="#334155">底层档案馆：SQLite（crush.db）  ←  这 3 个部门共用 db.New(conn) 读写同一份本地数据库</text>
+
+  <!-- 右下角小提示卡片 -->
+  <rect x="555" y="390" width="500" height="36" rx="8" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.2"/>
+  <text x="805" y="413" text-anchor="middle" font-size="12" fill="#5b21b6">关键点：这 6 个部门全不认识界面（UI），只负责把事件扔进大管家的广播站</text>
+
+  <!-- ==================== 下半部分：图二 RunNonInteractive 接单干活图 ==================== -->
+  <rect x="24" y="460" width="1052" height="278" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="40" y="474" width="10" height="22" rx="3" fill="#0d9488"/>
+  <text x="58" y="491" font-size="16" font-weight="700" fill="#1e293b">图二：接单干活图（RunNonInteractive 的 6 步流水线）</text>
+  <text x="515" y="491" font-size="12" fill="#64748b">源码位置：internal/app/app.go#L357-L503（把问题交给 AI 并把回答打印出来的全过程）</text>
+
+  <!-- Step 1 -->
+  <rect x="44" y="518" width="146" height="122" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.4"/>
+  <text x="117" y="542" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1d4ed8">① 叫醒总指挥</text>
+  <text x="117" y="564" text-anchor="middle" font-size="10.5" class="mono" fill="#1e40af">InitCoderAgent</text>
+  <text x="117" y="580" text-anchor="middle" font-size="10.5" class="mono" fill="#1e40af">NonInteractive()</text>
+  <text x="117" y="604" text-anchor="middle" font-size="11.5" fill="#475569">按无头模式组装</text>
+  <text x="117" y="622" text-anchor="middle" font-size="11.5" fill="#475569">总指挥（去掉弹窗提问）</text>
+
+  <line x1="190" y1="579" x2="210" y2="579" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow-blue)"/>
+
+  <!-- Step 2 -->
+  <rect x="216" y="518" width="146" height="122" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.4"/>
+  <text x="289" y="542" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1d4ed8">② 等插件就位</text>
+  <text x="289" y="564" text-anchor="middle" font-size="10.5" class="mono" fill="#1e40af">mcp.WaitFor</text>
+  <text x="289" y="580" text-anchor="middle" font-size="10.5" class="mono" fill="#1e40af">InitBudget()</text>
+  <text x="289" y="604" text-anchor="middle" font-size="11.5" fill="#475569">等外部 MCP 工具</text>
+  <text x="289" y="622" text-anchor="middle" font-size="11.5" fill="#475569">最多等几秒，超时不等</text>
+
+  <line x1="362" y1="579" x2="382" y2="579" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow-blue)"/>
+
+  <!-- Step 3 -->
+  <rect x="388" y="518" width="146" height="122" rx="10" fill="#fff7ed" stroke="#f97316" stroke-width="1.4"/>
+  <text x="461" y="542" text-anchor="middle" font-size="13.5" font-weight="700" fill="#c2410c">③ 建档 + 开绿灯</text>
+  <text x="461" y="564" text-anchor="middle" font-size="10.5" class="mono" fill="#9a3412">resolveSession()</text>
+  <text x="461" y="580" text-anchor="middle" font-size="10.5" class="mono" fill="#9a3412">AutoApproveSession()</text>
+  <text x="461" y="604" text-anchor="middle" font-size="11.5" fill="#475569">新建或续接会话，</text>
+  <text x="461" y="622" text-anchor="middle" font-size="11.5" fill="#475569">告诉保安本轮全放行</text>
+
+  <line x1="534" y1="579" x2="554" y2="579" stroke="#d97706" stroke-width="2" marker-end="url(#arrow-amber)"/>
+
+  <!-- Step 4 -->
+  <rect x="560" y="518" width="154" height="122" rx="10" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.8"/>
+  <text x="637" y="542" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f766e">④ 先竖耳朵听消息</text>
+  <text x="637" y="564" text-anchor="middle" font-size="10.5" class="mono" fill="#115e59">app.Messages</text>
+  <text x="637" y="580" text-anchor="middle" font-size="10.5" class="mono" fill="#115e59">.Subscribe(subCtx)</text>
+  <text x="637" y="604" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e">关键先后顺序：</text>
+  <text x="637" y="622" text-anchor="middle" font-size="11.5" fill="#475569">先订阅再启动，防漏词</text>
+
+  <line x1="714" y1="579" x2="734" y2="579" stroke="#0d9488" stroke-width="2" marker-end="url(#arrow-teal)"/>
+
+  <!-- Step 5 -->
+  <rect x="740" y="518" width="146" height="122" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8"/>
+  <text x="813" y="542" text-anchor="middle" font-size="13.5" font-weight="700" fill="#6d28d9">⑤ 后台派活干</text>
+  <text x="813" y="564" text-anchor="middle" font-size="10.5" class="mono" fill="#5b21b6">go func() {</text>
+  <text x="813" y="580" text-anchor="middle" font-size="10.5" class="mono" fill="#5b21b6">  coord.Run(...)</text>
+  <text x="813" y="596" text-anchor="middle" font-size="10.5" class="mono" fill="#5b21b6">}</text>
+  <text x="813" y="618" text-anchor="middle" font-size="11.5" fill="#475569">另开协程跑 AI 循环，</text>
+  <text x="813" y="633" text-anchor="middle" font-size="11.5" fill="#475569">干完往 done 里发信号</text>
+
+  <line x1="886" y1="579" x2="906" y2="579" stroke="#7c3aed" stroke-width="2" marker-end="url(#arrow-purple)"/>
+
+  <!-- Step 6 -->
+  <rect x="912" y="518" width="146" height="122" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.8"/>
+  <text x="985" y="542" text-anchor="middle" font-size="13.5" font-weight="700" fill="#047857">⑥ 边收边打字</text>
+  <text x="985" y="564" text-anchor="middle" font-size="10.5" class="mono" fill="#065f46">answer.</text>
+  <text x="985" y="580" text-anchor="middle" font-size="10.5" class="mono" fill="#065f46">printUntilDone()</text>
+  <text x="985" y="604" text-anchor="middle" font-size="11.5" fill="#475569">守着通道边收消息</text>
+  <text x="985" y="622" text-anchor="middle" font-size="11.5" fill="#475569">边输出到屏幕 stdout</text>
+
+  <!-- 底部白话总结条 -->
+  <rect x="44" y="660" width="1014" height="58" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="64" y="684" font-size="13" font-weight="700" fill="#0f172a">为什么把“派活（第⑤步）”和“打印（第⑥步）”拆成两个协程？</text>
+  <text x="64" y="706" font-size="12.5" fill="#334155">因为这样一来，总指挥（Coordinator）永远只管埋头调用模型和工具，把新产生的文字丢给聊天记录部广播；前台不管是命令行打印、TUI 界面还是 HTTP 接口，只要各自“竖耳朵订阅”就行了，彼此完全解耦！</text>
+</svg>

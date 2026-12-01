@@ -1,5 +1,6 @@
 export const CATEGORY_MAP: Record<string, string> = {
   agent: 'Agent 实现原理（Claude code）',
+  crush: '从 Crush 看 Agent',
   dbhknw: 'Android 内核',
   kb: 'Go',
   golang: 'Go',
@@ -45,6 +46,15 @@ export const MAJOR_CATEGORIES: MajorCategory[] = [
     glyph: 'AG',
     description: '从零拆解 Claude Code 核心实现原理：Agent 主循环、工具与权限、Hooks、Todo、Subagent、Skill、上下文压缩、记忆、任务图、调度、团队、MCP、工作流编排、Goal Loop 与 Prompt Cache。',
     topics: ['Agent Loop', 'Task & Teams', 'MCP & Harness', 'Workflow & Goal', 'Prompt Cache'],
+  },
+  {
+    id: 'crush',
+    name: '从 Crush 看 Agent',
+    shortName: 'Crush Agent',
+    eyebrow: 'CHARM CRUSH · GO AGENT',
+    glyph: 'CR',
+    description: '基于 Charmbracelet Crush（原 Go 版 OpenCode）拆解工业级 Go Coding Agent 的工程实现：模块分层、Pub/Sub 事件解耦、并发控制、工具护栏、SQLite 持久化与 LSP 诊断回喂。',
+    topics: ['架构分层', 'Pub/Sub 解耦', 'Agent Loop', 'Go 并发', 'SQLite & LSP'],
   },
   {
     id: 'frida',
@@ -161,8 +171,13 @@ export function resolvePostMajorCategories(post: CategorizablePost): string[] {
     tags.some((t) => keywords.some((k) => t === k.toLowerCase() || t.includes(k.toLowerCase())));
 
   // 0.5 Agent 实现原理（Claude code）
-  if (rawCat === 'agent' || hasTag(['claude code', 'agent loop', 'agent'])) {
+  if (rawCat !== 'crush' && (rawCat === 'agent' || hasTag(['claude code', 'agent loop', 'agent']))) {
     matched.add('agent');
+  }
+
+  // 0.6 从 Crush 看 Agent
+  if (rawCat === 'crush' || hasTag(['crush'])) {
+    matched.add('crush');
   }
 
   // 1. Frida
@@ -285,6 +300,7 @@ export function resolvePostMajorCategories(post: CategorizablePost): string[] {
   const ordered = MAJOR_CATEGORIES.map((c) => c.id).filter((id) => matched.has(id));
   const primaryMap: Record<string, string> = {
     agent: 'agent',
+    crush: 'crush',
     frida: 'frida',
     dbhknw: 'android',
     lsposed: 'android',
