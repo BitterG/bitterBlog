@@ -1515,11 +1515,11 @@ clone项目后运行 py .\r0capture.py -U 应用名 -v
 
 将转换后的p12证书加载到charless后配合ssl unpinning一起使用可用过双向验证
 
-![图片](/img/frida/f9a799a43dcb3ece/1754820272145-59fd9809-ee49-48d9-883b-52b0efbcd169-222498.webp)
+![图片](/img/frida/f9a799a43dcb3ece/1754820272145-59fd9809-ee49-48d9-883b-52b0efbcd169-222498.png)
 
 添加地址端口和证书及其密码
 
-![图片](/img/frida/f9a799a43dcb3ece/1754820303418-8035b568-63e7-4040-bcfe-dce706a5e990-443601.webp)
+![图片](/img/frida/f9a799a43dcb3ece/1754820303418-8035b568-63e7-4040-bcfe-dce706a5e990-443601.png)
 
 不知道端口可使用r0capture脚本hook来查看端口和具体地址，或者反编译apk找到端口
 

@@ -8,7 +8,7 @@ tags: ["REPO", "Unity", "Mono", "BepInEx", "ESP", "逆向工程", "游戏注入"
 
 # REPO 怪物透视实现：从找骨骼到 GL 绘制 ESP 方框
 
-![REPO 怪物透视封面](/img/game-hacking/repo-esp/cover.png)
+![REPO 怪物透视封面](/img/game-hacking/repo-esp/cover.webp)
 
 > 目标：给《R.E.P.O.》（Unity 2022.3，Mono 后端，Photon 联机）写一个 BepInEx 插件，实时给怪物画 2D 方框 + 骨骼点线（ESP）。
 > 核心挑战：REPO 的怪不是 Unity 人形骨骼，没有 `SkinnedMeshRenderer.m_Bones`；插件组件挂在 BepInEx 管理器对象上会被销毁；怪物身上挂着一堆粒子渲染器会把包围框撑爆。
@@ -51,7 +51,7 @@ UnityExplorer 4.9.0 的取点入口不在顶部菜单栏，而在 **Inspector �
 
 在 Inspector 的组件列表里能看到怪物的根节点挂的是逻辑组件：`Transform` / `EnemyParent` / `EnemyChecklist` / `Photon.Pun.PhotonView`。注意**渲染器不在这里**，全在子物体上。
 
-![UnityExplorer Mouse Inspect 取点](/img/game-hacking/repo-esp/unityexplorer-mouse-inspect.png)
+![UnityExplorer Mouse Inspect 取点](/img/game-hacking/repo-esp/unityexplorer-mouse-inspect.webp)
 
 ### 3.2 骨骼在哪里
 
@@ -70,17 +70,17 @@ EnemyXxx(Clone)
    └─ ANIM HEAD ─ mesh head
 ```
 
-![怪物的骨骼层级](/img/game-hacking/repo-esp/skeleton-hierarchy.png)
+![怪物的骨骼层级](/img/game-hacking/repo-esp/skeleton-hierarchy.webp)
 
 ### 3.3 静态分析确认类名
 
 用 dnSpy 反编译 `Assembly-CSharp.dll`，搜索 `Enemy` 可以看到所有怪物类都遵循 `Enemy*` 命名：基类 `EnemyParent`，以及 `EnemyRobe`、`EnemyGnome`、`EnemyHunter`、`EnemyHead`、`EnemyCeilingEye` 等。
 
-![dnSpy 中的 Enemy* 类](/img/game-hacking/repo-esp/dnspy-enemy-classes.png)
+![dnSpy 中的 Enemy* 类](/img/game-hacking/repo-esp/dnspy-enemy-classes.webp)
 
 因此运行时也可以在 UnityExplorer 的 `Object Explorer` 里直接搜 `Enemy`，列出当前场景里所有已刷出的怪物实例。
 
-![Object Explorer 搜索 Enemy](/img/game-hacking/repo-esp/object-explorer-search-enemy.png)
+![Object Explorer 搜索 Enemy](/img/game-hacking/repo-esp/object-explorer-search-enemy.webp)
 
 ## 四、代码实现（BepInEx 插件）
 

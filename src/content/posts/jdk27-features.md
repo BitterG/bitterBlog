@@ -8,7 +8,7 @@ tags: ["Java", "JDK 27", "预览特性", "模式匹配", "结构化并发"]
 
 # 随便试试 JDK 27 新特性
 
-![JDK 27 新特性封面](/img/jvm/jdk27-features/cover.png)
+![JDK 27 新特性封面](/img/jvm/jdk27-features/cover.webp)
 
 JDK 27 于 2026-09-15 发布（build 27+35），共包含 9 个 JEP。本文整理其中最值得学习的新用法，配上在 `27+35` 环境下跑通的小 demo，并附迁移注意事项。注意：JDK 27 **不是 LTS**，上一个 LTS 是 25，下一个是 29。全部示例代码均在本机验证运行。
 

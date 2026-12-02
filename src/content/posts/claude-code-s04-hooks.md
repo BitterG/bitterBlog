@@ -46,7 +46,7 @@ def agent_loop(messages):
 
 我们这里将终端输入的内容直接替换为 `"hello"`，原理很简单，发送到 AI 之前进行修改即可，如下图所示：
 
-![UserPromptSubmit 提示词注入调试截图](/img/agent/s04-img.png)
+![UserPromptSubmit 提示词注入调试截图](/img/agent/s04-img.webp)
 
 ## 3. 将权限校验迁移到 PreToolUse / PostToolUse
 

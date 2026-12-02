@@ -36,7 +36,7 @@ messages.append({"role": "user", "content": results})
 
 下面我将使用 PyCharm Debug 的 `messages` 列表交由 Gemini 4 分析得出如下流程：
 
-![PyCharm Debug Message 列表分析](/img/agent/s05-img.png)
+![PyCharm Debug Message 列表分析](/img/agent/s05-img.webp)
 
 ### 2.1 前 5 轮：模型其实很自觉，甚至没等 `<reminder>` 就主动更新了一次
 

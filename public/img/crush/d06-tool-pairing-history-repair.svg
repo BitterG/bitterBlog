@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 660" width="960" height="660">
+  <defs>
+    <style>
+      text { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", system-ui, sans-serif; }
+      .mono { font-family: "Consolas", "JetBrains Mono", "Cascadia Code", monospace; }
+    </style>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <linearGradient id="hdr" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#0d9488"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 画布背景 -->
+  <rect x="0" y="0" width="960" height="660" fill="#fafbfc" rx="8"/>
+
+  <!-- 顶部标题条 -->
+  <rect x="0" y="0" width="960" height="48" fill="url(#hdr)" rx="8"/>
+  <rect x="0" y="40" width="960" height="8" fill="url(#hdr)"/>
+  <text x="480" y="31" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">崩溃、强杀与并发插嘴后的“问答配对体检”全景（Crush 阶段三 Day 6 · 场景 2）</text>
+
+  <!-- ==================== 左上卡：破损现场与 400 根因 ==================== -->
+  <rect x="20" y="64" width="430" height="320" rx="10" fill="#ffffff" stroke="#fecaca" stroke-width="1.5"/>
+  <text x="36" y="88" font-size="13.5" font-weight="700" fill="#b91c1c">1. 破损账本的 5 种病症（原样发出去必报 400）</text>
+
+  <!-- m1 -->
+  <rect x="34" y="102" width="402" height="28" rx="5" fill="#fef2f2" stroke="#fca5a5" stroke-width="1"/>
+  <text x="44" y="120" font-size="10.5" class="mono" fill="#991b1b">m1 [Tool]  call-ghost</text>
+  <text x="426" y="120" text-anchor="end" font-size="10.5" font-weight="700" fill="#dc2626">病症 A：无头回执（没派过这张单）</text>
+
+  <!-- m2 -->
+  <rect x="34" y="135" width="402" height="26" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="44" y="152" font-size="10.5" class="mono" fill="#334155">m2 [User]  "帮我检查 main.go 并运行测试"</text>
+
+  <!-- m3 -->
+  <rect x="34" y="166" width="402" height="28" rx="5" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+  <text x="44" y="184" font-size="10.5" class="mono" fill="#1e40af">m3 [Asst]  派活: call-1 (view), call-2 (bash)</text>
+
+  <!-- m4 -->
+  <rect x="34" y="199" width="402" height="28" rx="5" fill="#fff7ed" stroke="#fdba74" stroke-width="1"/>
+  <text x="44" y="217" font-size="10.5" class="mono" fill="#9a3412">m4 [User]  "顺便帮我看看配置"</text>
+  <text x="426" y="217" text-anchor="end" font-size="10.5" font-weight="700" fill="#c2410c">病症 B：中途插嘴（打断相邻配对）</text>
+
+  <!-- m5 m6 -->
+  <rect x="34" y="232" width="402" height="44" rx="5" fill="#faf5ff" stroke="#d8b4fe" stroke-width="1"/>
+  <text x="44" y="249" font-size="10.5" class="mono" fill="#6b21a8">m5 [Tool]  call-1 (err=true: 临时超时)</text>
+  <text x="44" y="267" font-size="10.5" class="mono" fill="#6b21a8">m6 [Tool]  call-1 (err=false: 真实文件内容)</text>
+  <text x="426" y="258" text-anchor="end" font-size="10.5" font-weight="700" fill="#7e22ce">病症 C：重复交卷 + call-2 丢回执</text>
+
+  <!-- m7 -->
+  <rect x="34" y="281" width="402" height="26" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="44" y="298" font-size="10.5" class="mono" fill="#64748b">m7 [Asst]  Text="" (无正文无派活)</text>
+  <text x="426" y="298" text-anchor="end" font-size="10.5" font-weight="700" fill="#475569">病症 D：半截空壳消息</text>
+
+  <!-- 网关拦截条 -->
+  <rect x="34" y="317" width="402" height="54" rx="7" fill="#fee2e2" stroke="#dc2626" stroke-width="1.3"/>
+  <text x="235" y="337" text-anchor="middle" font-size="11" font-weight="700" fill="#991b1b">大模型无状态：每次必须全量发送 messages[]</text>
+  <text x="235" y="356" text-anchor="middle" font-size="10.5" fill="#7f1d1d">API 网关从第 0 条扫到末尾 → 发现错位/缺回执/无头回执 → 报 400 永久锁死</text>
+
+  <!-- ==================== 右上卡：三步体检流水线 ==================== -->
+  <rect x="466" y="64" width="474" height="320" rx="10" fill="#ffffff" stroke="#99f6e4" stroke-width="1.5"/>
+  <text x="482" y="88" font-size="13.5" font-weight="700" fill="#0f766e">2. PrepareHistoryForLLM 三步体检重排（不动原账）</text>
+
+  <!-- Step 1 -->
+  <rect x="482" y="102" width="442" height="50" rx="6" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.1"/>
+  <text x="494" y="121" font-size="11" font-weight="700" fill="#0f766e">第 1 步：建派活花名册（knownCallIDs）</text>
+  <text x="494" y="140" font-size="10.5" fill="#134e4a">扫描所有 <tspan class="mono">RoleAssistant</tspan>，收集发过的 <tspan class="mono">ToolCall.ID</tspan>（如 <tspan class="mono">call-1, call-2</tspan>）</text>
+
+  <!-- Step 2 -->
+  <rect x="482" y="160" width="442" height="64" rx="6" fill="#eef2ff" stroke="#a5b4fc" stroke-width="1.1"/>
+  <text x="494" y="179" font-size="11" font-weight="700" fill="#3730a3">第 2 步：收回执、踢无头、去重保真（resultsByCall）</text>
+  <text x="494" y="197" font-size="10.5" fill="#1e1b4b">• 不在花名册（<tspan class="mono">call-ghost</tspan>）→ 扔掉（<tspan class="mono">DroppedOrphanResults++</tspan>）</text>
+  <text x="494" y="214" font-size="10.5" fill="#1e1b4b">• 同一 ID 重复 → <tspan class="mono">if !prev.res.IsError { continue }</tspan> 保真舍假，记录 <tspan class="mono">origIdx</tspan></text>
+
+  <!-- Step 3 -->
+  <rect x="482" y="232" width="442" height="64" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.1"/>
+  <text x="494" y="251" font-size="11" font-weight="700" fill="#1d4ed8">第 3 步：按合法顺序装盘 + 补中断 + 查插队</text>
+  <text x="494" y="269" font-size="10.5" fill="#1e3a8a">• 删纯空壳；跳过散落 <tspan class="mono">RoleTool</tspan>，统一按 <tspan class="mono">m.ToolCalls</tspan> 顺序紧贴助手下方发出</text>
+  <text x="494" y="286" font-size="10.5" fill="#1e3a8a">• 丢回执（<tspan class="mono">call-2</tspan>）补 <tspan class="mono">[工具执行被中断]</tspan>；扫中间 <tspan class="mono">isBlockingMsg</tspan> 统计插队</text>
+
+  <!-- Output clean flow -->
+  <rect x="482" y="305" width="442" height="66" rx="7" fill="#ecfdf5" stroke="#10b981" stroke-width="1.3"/>
+  <text x="494" y="324" font-size="11" font-weight="700" fill="#047857">体检后发给大模型的干净消息流（100% 合法）：</text>
+  <text x="494" y="343" font-size="10" class="mono" fill="#065f46">[0] User("帮我检查...") → [1] Asst(派 call-1, call-2)</text>
+  <text x="494" y="360" font-size="10" class="mono" fill="#065f46">→ [2] Tool(call-1 真结果 | call-2 被中断) → [3] User("顺便看配置")</text>
+
+  <!-- ==================== 底部通栏卡：四大追问沉淀 ==================== -->
+  <rect x="20" y="400" width="920" height="242" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="36" y="412" width="8" height="20" rx="3" fill="#2563eb"/>
+  <text x="52" y="427" font-size="14" font-weight="700" fill="#1e293b">3. 逐行抠出的关键工程追问（去重规则 · 顺序与删留 · 上下文压缩）</text>
+
+  <!-- 底左卡：重复去重规则 -->
+  <rect x="36" y="444" width="286" height="182" rx="8" fill="#faf5ff" stroke="#c084fc" stroke-width="1.3"/>
+  <text x="179" y="465" text-anchor="middle" font-size="12" font-weight="700" fill="#6b21a8">① 重复回执怎么判真假？</text>
+  <text x="179" y="482" text-anchor="middle" font-size="10.5" class="mono" fill="#7e22ce">IsError 标记 + 先后顺序</text>
+  <line x1="48" y1="491" x2="310" y2="491" stroke="#e9d5ff" stroke-width="1"/>
+  <text x="48" y="511" font-size="10.5" fill="#3b0764">• 错 → 对：后到的真结果覆盖旧错</text>
+  <text x="48" y="531" font-size="10.5" fill="#3b0764">• 对 → 错：死守真结果，跳过假错</text>
+  <text x="48" y="551" font-size="10.5" fill="#3b0764">• 错 → 错：后到的新报错覆盖旧占位</text>
+  <text x="48" y="571" font-size="10.5" fill="#3b0764">• 对 → 对：保留最先落盘的成功结果</text>
+  <text x="179" y="608" text-anchor="middle" font-size="10.5" font-weight="700" fill="#6b21a8">→ 非错误永远赢，靠标记不靠猜语义</text>
+
+  <!-- 底中卡：并发顺序 & 为什么不删派活单 -->
+  <rect x="337" y="444" width="286" height="182" rx="8" fill="#fff7ed" stroke="#f59e0b" stroke-width="1.3"/>
+  <text x="480" y="465" text-anchor="middle" font-size="12" font-weight="700" fill="#b45309">② 并发顺序 &amp; 为何不删派活单？</text>
+  <text x="480" y="482" text-anchor="middle" font-size="10.5" class="mono" fill="#92400e">ToolCall 保留 + settle.go 兜底</text>
+  <line x1="349" y1="491" x2="611" y2="491" stroke="#fde68a" stroke-width="1"/>
+  <text x="349" y="511" font-size="10.5" fill="#78350f">• 落盘自由：多工具谁快谁先交卷</text>
+  <text x="349" y="531" font-size="10.5" fill="#78350f">• 发前码齐：按 ToolCalls 原序打包</text>
+  <text x="349" y="551" font-size="10.5" fill="#78350f">• 不删派活单 1：常混有正文与已完活</text>
+  <text x="349" y="571" font-size="10.5" fill="#78350f">• 不删派活单 2：告知失败防重蹈覆辙</text>
+  <text x="349" y="591" font-size="10.5" fill="#78350f">• 不删派活单 3：才能接回晚到的真结果</text>
+  <text x="480" y="612" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b45309">→ 补中断回执比删除更安全也更聪明</text>
+
+  <!-- 底右卡：上下文压缩防切碎 -->
+  <rect x="638" y="444" width="286" height="182" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.3"/>
+  <text x="781" y="465" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">③ 上下文压缩怎么不切碎配对？</text>
+  <text x="781" y="482" text-anchor="middle" font-size="10.5" class="mono" fill="#115e59">CompactSession + PruneOldTools</text>
+  <line x1="650" y1="491" x2="912" y2="491" stroke="#99f6e4" stroke-width="1"/>
+  <text x="650" y="511" font-size="10.5" fill="#134e4a">• 硬按条数截断确实会劈断变成孤儿</text>
+  <text x="650" y="531" font-size="10.5" fill="#134e4a">• 换新本：生成纯文本备忘录当新起点</text>
+  <text x="650" y="551" font-size="10.5" fill="#134e4a">• 剪枝法：只把旧 Output 换短占位符</text>
+  <text x="650" y="571" font-size="10.5" fill="#134e4a">  (绝不拆掉 RoleTool 信封与 CallID)</text>
+  <text x="650" y="591" font-size="10.5" fill="#134e4a">• 窗口裁剪：对齐 User 边界 + 体检兜底</text>
+  <text x="781" y="612" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e">→ 要么整段替换，要么保骨架掏空内容</text>
+</svg>

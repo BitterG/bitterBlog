@@ -8,7 +8,7 @@ tags: ["Steam", "SmokeAPI", "Koaloader", "DLC", "DLL Proxy", "vtable Hook", "逆
 
 # Steam 游戏 DLC 解锁原理：从 winmm.dll 代理到 SmokeAPI vtable Hook
 
-![游戏目录中的 SmokeAPI 与 Koaloader DLL](/img/game-hacking/smokeapi-dlc-unlock/cover.png)
+![游戏目录中的 SmokeAPI 与 Koaloader DLL](/img/game-hacking/smokeapi-dlc-unlock/cover.webp)
 
 > 目标：以《雨中冒险 2》为例，搞清楚为什么只放 `smoke_api64.dll` 和 `winmm.dll` 两个文件，就能让 Steam 游戏把未购买的 DLC 识别为已解锁。
 > 核心结论：`winmm.dll` 来自 Koaloader，是一个 DLL 代理/加载器；`smoke_api64.dll` 来自 SmokeAPI，在运行时 hook `steamclient.dll` 并替换 Steam 接口的 vtable 函数。

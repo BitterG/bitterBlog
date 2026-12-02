@@ -9,7 +9,7 @@ tags: ["Java", "JUC", "并发"]
 # 对象内存布局
 
 ## 布局结构
-![图片](/img/juc/bb318aa6fa6aee87/1674295838636-343e3749-4493-4ffb-b253-19a42937b2f6-302071.webp)
+![图片](/img/juc/bb318aa6fa6aee87/1674295838636-343e3749-4493-4ffb-b253-19a42937b2f6-302071.png)
 
 对象头包括<font style="color:#117CEE;">对象标记</font>Mark Word和<font style="color:#117CEE;">类元信息</font>（又叫类型指针）
 

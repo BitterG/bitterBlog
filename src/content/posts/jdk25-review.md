@@ -8,7 +8,7 @@ tags: ["Java", "JDK 25", "LTS", "虚拟线程", "ScopedValue", "结构化并发"
 
 # 重温 JDK 25 特性
 
-![重温 JDK 25 特性封面](/img/jvm/jdk25-review/cover.png)
+![重温 JDK 25 特性封面](/img/jvm/jdk25-review/cover.webp)
 
 本文章是根据我的学习和问题记录由AI整理生成
 
